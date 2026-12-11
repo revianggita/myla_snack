@@ -41,7 +41,7 @@
 
             <div class="col-lg-6">
                 <img
-                    src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIHZCxWqt3Y-6apTI25ZXxIZqJAoniLdXOvES_kxbxsg&s=10"
                     class="img-fluid rounded-4 shadow"
                     alt="Aneka makanan dan kue"
                     style="width:100%;height:380px;object-fit:cover;">
@@ -148,7 +148,11 @@
                 </div>
             @empty
                 <div class="col-12 text-center py-5">
-                    <div style="font-size:50px;">🍰</div>
+                    <div style="font-size:50px;">
+                    <img src="https://i.pinimg.com/736x/97/c8/34/97c834f854ee2409fbca386751b3ab40.jpg"
+                    alt="Produk Myla Snack"
+                    style="width:20%; height:20%; object-fit:cover;">
+                    </div>
                     <h5 class="mt-3">Produk segera hadir</h5>
                     <p class="text-secondary">
                         Produk Myla Snack akan ditampilkan di sini.
