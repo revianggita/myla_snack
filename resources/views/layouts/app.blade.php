@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@yield('title', 'Myla Snack')</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #fffaf2;
+            --brown: #68452f;
+            --terracotta: #bd7657;
+            --light-brown: #ead8c5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: #49372c;
+        }
+
+        .navbar {
+            background: #fffaf2;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+        }
+
+        .navbar-brand {
+            color: var(--brown);
+            font-weight: 700;
+            font-size: 25px;
+        }
+
+        .nav-link {
+            color: var(--brown);
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--terracotta);
+        }
+
+        .btn-main {
+            background: var(--terracotta);
+            color: white;
+            border-radius: 25px;
+            padding: 10px 24px;
+            border: none;
+        }
+
+        .btn-main:hover {
+            background: var(--brown);
+            color: white;
+        }
+
+        .section-title {
+            color: var(--brown);
+            font-weight: 700;
+        }
+
+        footer {
+            background: var(--brown);
+            color: white;
+            padding: 35px 0;
+            margin-top: 60px;
+        }
+    </style>
+
+    @stack('styles')
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{{ route('home') }}">
+            Myla Snack
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('produk.index') }}">Produk</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#tentang">Tentang Kami</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#kontak">Kontak</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-main" href="{{ route('login') }}">
+                        Login
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    @yield('content')
+</main>
+
+<footer>
+    <div class="container text-center">
+        <h4 class="fw-bold">Myla Snack</h4>
+        <p class="mb-1">Sajian lezat untuk setiap momen.</p>
+        <small>© {{ date('Y') }} Myla Snack. All Rights Reserved.</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+@stack('scripts')
+</body>
+</html>
