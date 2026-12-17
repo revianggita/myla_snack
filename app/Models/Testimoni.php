@@ -17,6 +17,7 @@ class Testimoni extends Model
         'rating',
         'komentar',
         'tanggal_testimoni',
+        'status',
     ];
 
     protected $casts = [

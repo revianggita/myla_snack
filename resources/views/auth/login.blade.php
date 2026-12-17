@@ -12,11 +12,11 @@
                     </p>
 
                     @if ($errors->any())
-                        <div class="alert alert-danger">
-                            @foreach ($errors->all() as $error)
-                                <div>{{ $error }}</div>
-                            @endforeach
-                        </div>
+                    <div class="alert alert-danger">
+                        @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
                     @endif
 
                     <form action="{{ route('login.process') }}" method="POST">
@@ -30,8 +30,7 @@
                                 class="form-control"
                                 value="{{ old('email') }}"
                                 placeholder="Masukkan email"
-                                required
-                            >
+                                required>
                         </div>
 
                         <div class="mb-4">
@@ -41,13 +40,18 @@
                                 name="password"
                                 class="form-control"
                                 placeholder="Masukkan password"
-                                required
-                            >
+                                required>
                         </div>
 
                         <button type="submit" class="btn btn-dark w-100">
                             Login
                         </button>
+                        <div class="text-center mt-3">
+                            <small>
+                                Belum memiliki akun?
+                                <a href="{{ route('register') }}">Daftar sekarang</a>
+                            </small>
+                        </div>
                     </form>
                 </div>
             </div>

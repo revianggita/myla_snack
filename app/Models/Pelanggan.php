@@ -37,4 +37,18 @@ class Pelanggan extends Model
     {
         return $this->hasMany(Pengaduan::class, 'pelanggan_id');
     }
+    public function voucher()
+    {
+        return $this->hasMany(
+            VoucherPelanggan::class,
+            'pelanggan_id'
+        );
+    }
+    public function notifikasi()
+    {
+        return $this->hasMany(
+            NotifikasiPelanggan::class,
+            'pelanggan_id'
+        );
+    }
 }

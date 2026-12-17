@@ -10,7 +10,7 @@
 
             <div class="col-lg-6">
                 <span class="badge rounded-pill px-3 py-2 mb-3"
-                      style="background:#ead8c5;color:#68452f;">
+                    style="background:#ead8c5;color:#68452f;">
                     Selamat Datang di Myla Snack
                 </span>
 
@@ -29,12 +29,12 @@
                 </p>
 
                 <a href="{{ route('produk.index') }}"
-                   class="btn btn-main me-2">
+                    class="btn btn-main me-2">
                     Lihat Produk
                 </a>
 
                 <a href="#tentang"
-                   class="btn btn-outline-secondary rounded-pill px-4">
+                    class="btn btn-outline-secondary rounded-pill px-4">
                     Tentang Kami
                 </a>
             </div>
@@ -51,6 +51,7 @@
     </div>
 </section>
 
+
 <section class="py-5" style="background:#f3e8da;">
     <div class="container text-center">
 
@@ -62,33 +63,55 @@
 
         <div class="row g-4">
 
-            @php
-                $kategori = [
-                    'Jajanan Pasar',
-                    'Snack Box',
-                    'Nasi Box',
-                    'Rice Bowl',
-                    'Katering'
-                ];
-            @endphp
+            @forelse($kategori as $item)
+            <div class="col-6 col-md-4 col-lg">
 
-            @foreach($kategori as $item)
-                <div class="col-6 col-md-4 col-lg">
-                    <div class="card border-0 rounded-4 h-100 shadow-sm">
-                        <div class="card-body py-4">
-                            <div class="fs-1 mb-3">🍽️</div>
-                            <h6 class="fw-semibold"
-                                style="color:#68452f;">
-                                {{ $item }}
-                            </h6>
+                <a href="{{ route('kategori.show', $item->id) }}"
+                    class="text-decoration-none">
+
+                    <div class="card border-0 rounded-4 h-100 shadow-sm overflow-hidden">
+
+                        @if($item->foto)
+                        <img
+                            src="{{ asset('storage/' . $item->foto) }}"
+                            alt="{{ $item->nama_kategori }}"
+                            class="w-100"
+                            style="height:180px; object-fit:cover;">
+                        @else
+                        <div class="d-flex align-items-center justify-content-center"
+                            style="height:180px; background:#fff1e5;">
+                            <i class="bi bi-image fs-1"
+                                style="color:#bd7657;"></i>
                         </div>
+                        @endif
+
+                        <div class="card-body py-3">
+                            <h6 class="fw-semibold mb-2"
+                                style="color:#68452f;">
+                                {{ $item->nama_kategori }}
+                            </h6>
+
+                            <small class="text-secondary">
+                                {{ $item->produk_count }} Produk
+                            </small>
+                        </div>
+
                     </div>
-                </div>
-            @endforeach
+                </a>
+
+            </div>
+            @empty
+            <div class="col-12">
+                <p class="text-secondary">
+                    Belum ada kategori produk yang tersedia.
+                </p>
+            </div>
+            @endforelse
 
         </div>
     </div>
 </section>
+
 
 <section class="py-5">
     <div class="container">
@@ -102,8 +125,8 @@
             </div>
 
             <a href="{{ route('produk.index') }}"
-               class="text-decoration-none"
-               style="color:#bd7657;">
+                class="text-decoration-none"
+                style="color:#bd7657;">
                 Lihat Semua →
             </a>
         </div>
@@ -111,53 +134,53 @@
         <div class="row g-4">
 
             @forelse($produk as $item)
-                <div class="col-md-6 col-lg-3">
-                    <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
 
-                        @if($item->foto)
-                            <img src="{{ asset('storage/'.$item->foto) }}"
-                                 class="card-img-top rounded-top-4"
-                                 style="height:200px;object-fit:cover;"
-                                 alt="{{ $item->nama_produk }}">
-                        @else
-                            <div class="d-flex align-items-center justify-content-center rounded-top-4"
-                                 style="height:200px;background:#f3e8da;font-size:60px;">
-                                🍰
-                            </div>
-                        @endif
+                    @if($item->foto)
+                    <img src="{{ asset('storage/'.$item->foto) }}"
+                        class="card-img-top rounded-top-4"
+                        style="height:200px;object-fit:cover;"
+                        alt="{{ $item->nama_produk }}">
+                    @else
+                    <div class="d-flex align-items-center justify-content-center rounded-top-4"
+                        style="height:200px;background:#f3e8da;font-size:60px;">
+                        🍰
+                    </div>
+                    @endif
 
-                        <div class="card-body">
-                            <small class="text-secondary">
-                                {{ $item->kategori }}
-                            </small>
+                    <div class="card-body">
+                        <small class="text-secondary">
+                            {{ $item->kategori }}
+                        </small>
 
-                            <h5 class="fw-bold mt-2">
-                                {{ $item->nama_produk }}
-                            </h5>
+                        <h5 class="fw-bold mt-2">
+                            {{ $item->nama_produk }}
+                        </h5>
 
-                            <p style="color:#bd7657;font-weight:600;">
-                                Rp {{ number_format($item->harga, 0, ',', '.') }}
-                            </p>
+                        <p style="color:#bd7657;font-weight:600;">
+                            Rp {{ number_format($item->harga, 0, ',', '.') }}
+                        </p>
 
-                            <a href="{{ route('produk.show', $item->id) }}"
-                               class="btn btn-main w-100">
-                                Lihat Detail
-                            </a>
-                        </div>
+                        <a href="{{ route('produk.show', $item->id) }}"
+                            class="btn btn-main w-100">
+                            Lihat Detail
+                        </a>
                     </div>
                 </div>
+            </div>
             @empty
-                <div class="col-12 text-center py-5">
-                    <div style="font-size:50px;">
+            <div class="col-12 text-center py-5">
+                <div style="font-size:50px;">
                     <img src="https://i.pinimg.com/736x/97/c8/34/97c834f854ee2409fbca386751b3ab40.jpg"
-                    alt="Produk Myla Snack"
-                    style="width:20%; height:20%; object-fit:cover;">
-                    </div>
-                    <h5 class="mt-3">Produk segera hadir</h5>
-                    <p class="text-secondary">
-                        Produk Myla Snack akan ditampilkan di sini.
-                    </p>
+                        alt="Produk Myla Snack"
+                        style="width:20%; height:20%; object-fit:cover;">
                 </div>
+                <h5 class="mt-3">Produk segera hadir</h5>
+                <p class="text-secondary">
+                    Produk Myla Snack akan ditampilkan di sini.
+                </p>
+            </div>
             @endforelse
 
         </div>
@@ -177,19 +200,76 @@
     </div>
 </section>
 
+
 <section id="kontak" class="py-5">
-    <div class="container text-center">
-        <h2 class="section-title mb-3">Hubungi Myla Snack</h2>
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="text-muted">
+                Kami siap membantu memenuhi kebutuhan snack dan katering Anda.
+            </p>
+        </div>
 
-        <p class="text-secondary">
-            Ingin melakukan pemesanan atau bertanya mengenai produk?
-            Silakan hubungi Myla Snack.
-        </p>
+        <div class="row g-4">
 
-        <p class="text-secondary">
-            Lokasi: Prambanan, Klampengan, Sumberharjo.
-        </p>
+            {{-- Alamat --}}
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-geo-alt-fill fs-1"
+                                style="color: #bd7657;"></i>
+                        </div>
+                        <h5 class="fw-bold">Alamat</h5>
+                        <p class="text-muted mb-0">
+                            Prambanan, Klampengan,
+                            Sumberharjo
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- WhatsApp --}}
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-whatsapp fs-1 text-success"></i>
+                        </div>
+                        <h5 class="fw-bold">WhatsApp</h5>
+                        <p class="text-muted">
+                            Hubungi kami untuk pemesanan dan informasi produk.
+                        </p>
+
+                        <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Myla Snack, saya ingin bertanya mengenai produk dan pemesanan.') }}"
+                            target="_blank"
+                            class="btn btn-success rounded-pill px-4">
+                            Hubungi WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Jam pelayanan --}}
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-clock-fill fs-1"
+                                style="color: #bd7657;"></i>
+                        </div>
+                        <h5 class="fw-bold">Informasi Pemesanan</h5>
+                        <p class="text-muted mb-0">
+                            Pemesanan dapat dilakukan melalui Online,
+                            atau datang langsung kelokasi store.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 </section>
+
 
 @endsection

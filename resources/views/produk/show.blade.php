@@ -8,8 +8,8 @@
     <div class="container">
 
         <a href="{{ route('produk.index') }}"
-           class="text-decoration-none"
-           style="color:#bd7657;">
+            class="text-decoration-none"
+            style="color:#bd7657;">
             ← Kembali ke Produk
         </a>
 
@@ -18,15 +18,15 @@
             <div class="col-md-6">
 
                 @if($produk->foto)
-                    <img src="{{ asset('storage/'.$produk->foto) }}"
-                         class="img-fluid rounded-4 shadow-sm"
-                         style="width:100%;height:400px;object-fit:cover;"
-                         alt="{{ $produk->nama_produk }}">
+                <img src="{{ asset('storage/'.$produk->foto) }}"
+                    class="img-fluid rounded-4 shadow-sm"
+                    style="width:100%;height:400px;object-fit:cover;"
+                    alt="{{ $produk->nama_produk }}">
                 @else
-                    <div class="rounded-4 d-flex justify-content-center align-items-center"
-                         style="height:400px;background:#f3e8da;font-size:100px;">
-                        🍰
-                    </div>
+                <div class="rounded-4 d-flex justify-content-center align-items-center"
+                    style="height:400px;background:#f3e8da;font-size:100px;">
+                    🍰
+                </div>
                 @endif
 
             </div>
@@ -34,7 +34,7 @@
             <div class="col-md-6">
 
                 <span class="badge rounded-pill px-3 py-2"
-                      style="background:#ead8c5;color:#68452f;">
+                    style="background:#ead8c5;color:#68452f;">
                     {{ $produk->kategori }}
                 </span>
 
@@ -57,10 +57,33 @@
                     </span>
                 </p>
 
-                <a href="{{ route('login') }}"
-                   class="btn btn-main mt-3">
+                @if(auth()->check() && auth()->user()->role === 'customer')
+
+                <form action="{{ route('pelanggan.keranjang.tambah', $produk->id) }}"
+                    method="POST"
+                    class="mt-4">
+                    @csrf
+
+                    <input type="hidden" name="jumlah" value="1">
+
+                    <button type="submit" class="btn btn-main">
+                        Pesan Sekarang
+                    </button>
+                </form>
+
+                @elseif(auth()->check() && auth()->user()->role === 'admin')
+
+                <div class="alert alert-info mt-3">
+                    Login sebagai admin. Gunakan akun pelanggan untuk memesan.
+                </div>
+
+                @else
+
+                <a href="{{ route('login') }}" class="btn btn-main mt-3">
                     Login untuk Memesan
                 </a>
+
+                @endif
 
             </div>
 

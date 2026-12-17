@@ -23,6 +23,7 @@ class Pesanan extends Model
         'status_pembayaran',
         'status_pesanan',
         'catatan',
+        'metode_pembayaran',
     ];
 
     protected $casts = [
@@ -51,5 +52,19 @@ class Pesanan extends Model
     public function pengaduan()
     {
         return $this->hasMany(Pengaduan::class, 'pesanan_id');
+    }
+    public function voucherDiperoleh()
+    {
+        return $this->hasOne(
+            VoucherPelanggan::class,
+            'pesanan_id'
+        );
+    }
+    public function voucherDigunakan()
+    {
+        return $this->hasOne(
+            VoucherPelanggan::class,
+            'pesanan_penggunaan_id'
+        );
     }
 }
